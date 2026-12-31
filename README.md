@@ -38,15 +38,28 @@ The SO-101 arm is an open-source design and is not my own.
 
 Four logged runs of 100 full cycles (feed, transport, grip, carry, release), with a shorter cycle each time:
 
-| Average time per cycle | Completed | Main problem |
-|---|---|---|
-| 15.2 s | 99 of 100 | 1 belt watchdog fault |
-| 10.6 s | 99 of 100 | 1 belt watchdog fault |
-| 9.1 s | 82 of 100 | 15 belt watchdog faults, with the next block fed while the arm was still working |
-| 5.3 s | 0 confirmed | 10 missed grips, 87 grips flagged as uncertain by a new check |
+| Average time per cycle | Completed | Main problem | Log |
+|---|---|---|---|
+| 15.2 s | 99 of 100 | 1 belt watchdog fault | [CSV](logs/real_cycles_20261023_141150.csv) |
+| 10.6 s | 99 of 100 | 1 belt watchdog fault | [CSV](logs/real_cycles_20261023_144453.csv) |
+| 9.1 s | 82 of 100 | 15 belt watchdog faults, with the next block fed while the arm was still working | [CSV](logs/real_cycles_20261023_210804.csv) |
+| 5.3 s | 0 confirmed | 10 missed grips, 87 grips flagged as uncertain by a new check | [CSV](logs/real_cycles_20261023_222658.csv) |
 
 "Completed" means that the controller confirmed every step. The final position of each block was not measured separately.
 The control settings and the grip check also changed between runs, so cycle time is not the only difference.
+
+## Code and logs
+
+- [`code/riff-real.py`](code/riff-real.py): runs the pick cycle on the real cell over USB serial, recovers after a failed cycle, and logs temperature, current, speed and position of every motor. It has a small local web page to set the parameters.
+- [`code/compare_runs.py`](code/compare_runs.py): compares two logged runs side by side.
+- [`logs/`](logs/): one row per cycle for the four runs above.
+
+The program is the version of 12 Nov 2026. The logged runs used earlier versions of it.
+The Arduino firmware, the taught arm poses and the camera code are not included, so the program does not run on its own.
+
+```bash
+python code/compare_runs.py logs/real_cycles_20261023_141150.csv logs/real_cycles_20261023_144453.csv
+```
 
 ## Later results (12-13 Nov 2026)
 
