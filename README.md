@@ -92,12 +92,14 @@ The logs count a cycle as completed when the program finished every step. A pers
 
 ## Conveyor delivery test (24 Oct 2026)
 
-| Speed setting | Result |
+| Speed setting | Blocks that reached the pick point |
 |---|---|
-| 100 rpm | 16 of 16 blocks reached the pick point |
-| 80 rpm | 1 of 10 cycles timed out |
-| 20 rpm | All 3 cycles timed out |
+| 100 | 57 of 60, in two runs (20 of 23, then 37 of 37) |
+| 80 | 9 of 10 |
+| 20 | 0 of 3 |
 
+The other cycles timed out. The cause of the three timeouts at setting 100 was not recorded.
+The speed setting is not the real speed in rpm. The encoder constant was wrong at that time, so the belt motor turned about 9 times slower than the setting.
 These results measure block delivery to the pick point, not the success rate of the arm.
 
 ## Problems solved
