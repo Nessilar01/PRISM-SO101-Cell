@@ -20,7 +20,7 @@
 - Automation: testing and tuning of the feeder, conveyor and pick cycle
 - Wiring of the emergency stop, fuse box and power supply
 
-Teammates set up the Raspberry Pi and Arduino Mega and taught the arm poses. A teammate built the camera system. An AI coding assistant wrote much of the control code.
+Teammates set up the Raspberry Pi and Arduino Mega and taught the arm poses. A teammate built the camera system.
 The SO-101 arm is an open-source design and is not my own.
 
 | CAD model | Built cell, during development |
