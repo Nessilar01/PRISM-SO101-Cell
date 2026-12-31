@@ -4,7 +4,7 @@
 
 PRISM is a decision-support system that helps a factory run its machines efficiently while aiming to use as little energy as possible. This repository holds the pick-and-place cell that we built to demonstrate it.
 
-Energy result: when the feeder ran empty, the line used 11 J with PRISM on, against 148.5 J with it off. This is one measured event each way and counts motor energy only. While cubes flow, the energy per cube is about the same with and without PRISM (about 21 J). These energy logs are not in this repository.
+Energy result (26 Oct 2026, belt set to 20 rpm): when the feeder ran empty, the line used about 11 J before it stopped with PRISM in control (three logged events), against about 114 J when it only observed (one logged event). This counts the motors only, and the arm part is an estimate from servo current. While blocks flow, the energy per block is about the same either way (about 21 to 24 J). These energy logs are not in this repository.
 
 | Demo (2.5x speed) | At Delta Cup 2026 |
 |---|---|
