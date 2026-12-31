@@ -43,10 +43,12 @@ Four logged runs of 100 full cycles (feed, transport, grip, carry, release), wit
 | 15.2 s | 99 of 100 | 1 belt watchdog fault | [CSV](logs/real_cycles_20261023_141150.csv) |
 | 10.6 s | 99 of 100 | 1 belt watchdog fault | [CSV](logs/real_cycles_20261023_144453.csv) |
 | 9.1 s | 82 of 100 | 15 belt watchdog faults, with the next block fed while the arm was still working | [CSV](logs/real_cycles_20261023_210804.csv) |
-| 5.3 s | 0 confirmed | 10 missed grips, 87 grips flagged as uncertain by a new check | [CSV](logs/real_cycles_20261023_222658.csv) |
+| 5.3 s | 0 confirmed | 10 missed grips, 87 grips flagged as uncertain by a new check that proved too strict | [CSV](logs/real_cycles_20261023_222658.csv) |
 
 "Completed" means that the controller confirmed every step. The final position of each block was not measured separately.
 The control settings and the grip check also changed between runs, so cycle time is not the only difference.
+The new check compared the gripper current with a limit. It also flagged most clean grips, so the current program leaves it off by default.
+Shorter development runs from the same day are not in this table.
 
 ## Code and logs
 
@@ -54,7 +56,7 @@ The control settings and the grip check also changed between runs, so cycle time
 - [`code/compare_runs.py`](code/compare_runs.py): compares two logged runs side by side.
 - [`firmware/so101_mega_controller/`](firmware/so101_mega_controller/): Arduino Mega firmware for the arm, conveyor, feeder and sensors, by a teammate and shared with permission. The belt watchdog described below is in `belt_module.h`. Libraries: SCServo, OneWire, DallasTemperature.
 - [`code/so101_dpad_poses.json`](code/so101_dpad_poses.json): arm poses taught by a teammate, as servo positions for this cell only.
-- [`logs/`](logs/): one row per cycle for the four runs above.
+- [`logs/`](logs/): one row per cycle for the four runs above and for the runs used in the watchdog comparison below.
 
 The program is the version of 12 Nov 2026. The logged runs used earlier versions of it.
 The camera code is not included. The program needs the real cell and the poses taught for it, so it is here to read, not to run elsewhere.
@@ -85,7 +87,7 @@ These results measure block delivery to the pick point, not the success rate of 
 
 ## Problems solved
 
-- **Belt faults in 15 of 100 cycles:** the controller watchdog was set to 500 ms. After a change to 1,500 ms, there were no belt faults in 997 later logged cycles. Other parts of the system also changed in this period.
+- **Belt watchdog faults:** when the next block was fed while the arm was still working, the 500 ms controller watchdog stopped the belt 26 times in 168 cycles (logs [21:08](logs/real_cycles_20261023_210804.csv) and [21:33](logs/real_cycles_20261023_213339.csv)). After a change to 1,500 ms, the next 202 cycles had no watchdog fault (logs [22:02](logs/real_cycles_20261023_220234.csv), [22:08](logs/real_cycles_20261023_220832.csv), [22:22](logs/real_cycles_20261023_222213.csv) and [22:26](logs/real_cycles_20261023_222658.csv)). One of these cycles had a belt stall fault, which is a different problem. Other settings also changed between the runs.
 - **Belt running in the wrong direction:** I swapped the two motor drive signals, then the encoder A/B signals so that the count matched the new direction.
 - **Magazine redesign that stopped working:** I changed the design too quickly, traced the cause and fixed it. I now list the effects of a change before I make it.
 
