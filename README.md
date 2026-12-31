@@ -52,10 +52,12 @@ The control settings and the grip check also changed between runs, so cycle time
 
 - [`code/riff-real.py`](code/riff-real.py): runs the pick cycle on the real cell over USB serial, recovers after a failed cycle, and logs temperature, current, speed and position of every motor. It has a small local web page to set the parameters.
 - [`code/compare_runs.py`](code/compare_runs.py): compares two logged runs side by side.
+- [`firmware/so101_mega_controller/`](firmware/so101_mega_controller/): Arduino Mega firmware for the arm, conveyor, feeder and sensors, by a teammate and shared with permission. The belt watchdog described below is in `belt_module.h`. Libraries: SCServo, OneWire, DallasTemperature.
+- [`code/so101_dpad_poses.json`](code/so101_dpad_poses.json): arm poses taught by a teammate, as servo positions for this cell only.
 - [`logs/`](logs/): one row per cycle for the four runs above.
 
 The program is the version of 12 Nov 2026. The logged runs used earlier versions of it.
-The Arduino firmware, the taught arm poses and the camera code are not included, so the program does not run on its own.
+The camera code is not included. The program needs the real cell and the poses taught for it, so it is here to read, not to run elsewhere.
 
 ```bash
 python code/compare_runs.py logs/real_cycles_20261023_141150.csv logs/real_cycles_20261023_144453.csv
