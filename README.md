@@ -2,6 +2,8 @@
 
 **2nd Prize, Delta Cup 2026** (106 submissions from 9 countries), team Mekkharm, 3 members.
 
+PRISM is a decision-support system that helps a factory run its machines efficiently while aiming to use as little energy as possible. This repository holds the pick-and-place cell that we built to demonstrate it. Energy savings were not measured on this cell.
+
 | Demo (2.5x speed) | At Delta Cup 2026 |
 |---|---|
 | ![Pick-and-place demo](images/demo.gif) | ![SO-101 arm at the conveyor](images/arm.jpg) |
