@@ -73,7 +73,7 @@ Shorter development runs from the same day are not in this table.
 - [`code/so101_dpad_poses.json`](code/so101_dpad_poses.json): arm poses taught by a teammate, as servo positions for this cell only.
 - [`logs/`](logs/): one row per cycle for the four runs above, for the runs used in the watchdog comparison below, and for all November runs.
 
-The program is the version of 12 Nov 2026. The logged runs used earlier versions of it.
+`riff-real.py` is the version of 12 Nov 2026. The October runs used earlier versions of it. The November runs in `logs/november/` used another program of the team, `auto_en_new.py`, which is not included here.
 The camera code is not included. The program needs the real cell and the poses taught for it, so it is here to read, not to run elsewhere.
 
 ```bash
