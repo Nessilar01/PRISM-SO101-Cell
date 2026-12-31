@@ -27,6 +27,21 @@ The SO-101 arm is an open-source design and is not my own.
 |---|---|
 | ![CAD model](images/cad.jpg) | ![Built cell](images/cell_top.jpg) |
 
+### Printed parts
+
+STL files of 11 parts are in [`cad/`](cad/). GitHub shows each one in 3D.
+
+![Printed parts](images/cad_parts.png)
+
+| Parts | Purpose |
+|---|---|
+| M05 bottom, mid, top | Block magazine in three sections |
+| M06, M07 | Feeder blade and servo mount |
+| M03a, M03b | Belt tensioner carriage and bracket |
+| M36 post, saddle | IR sensor holder at the pick point |
+| M15 | Rest cradle for the arm |
+| M20 | Emergency stop enclosure |
+
 ## Hardware
 
 - SO-101 arm with six STS3215 servos
