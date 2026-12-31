@@ -71,7 +71,7 @@ Shorter development runs from the same day are not in this table.
 - [`code/compare_runs.py`](code/compare_runs.py): compares two logged runs side by side.
 - [`firmware/so101_mega_controller/`](firmware/so101_mega_controller/): Arduino Mega firmware for the arm, conveyor, feeder and sensors, by a teammate and shared with permission. The belt watchdog described below is in `belt_module.h`. Libraries: SCServo, OneWire, DallasTemperature.
 - [`code/so101_dpad_poses.json`](code/so101_dpad_poses.json): arm poses taught by a teammate, as servo positions for this cell only.
-- [`logs/`](logs/): one row per cycle for the four runs above and for the runs used in the watchdog comparison below.
+- [`logs/`](logs/): one row per cycle for the four runs above, for the runs used in the watchdog comparison below, and for all November runs.
 
 The program is the version of 12 Nov 2026. The logged runs used earlier versions of it.
 The camera code is not included. The program needs the real cell and the poses taught for it, so it is here to read, not to run elsewhere.
@@ -80,15 +80,21 @@ The camera code is not included. The program needs the real cell and the poses t
 python code/compare_runs.py logs/real_cycles_20261023_141150.csv logs/real_cycles_20261023_144453.csv
 ```
 
-## Later results (12-13 Nov 2026)
+## Later results (10-14 Nov 2026)
 
-| Runs | Completed cycles |
+All logged runs of the five days, including development runs:
+
+| Day | Completed cycles |
 |---|---|
-| Best long run | 199 of 200 |
-| Worst long run | 4 of 27 |
-| All runs on both days, including development runs | 709 of 790 (90%) |
+| 10 Nov | 47 of 85 (55%) |
+| 11 Nov | 43 of 92 (47%) |
+| 12 Nov | 203 of 250 (81%) |
+| 13 Nov | 506 of 540 (94%) |
+| 14 Nov | 171 of 175 (98%) |
 
-The logs count a cycle as completed when the program finished every step. A person did not check each block.
+- The best long run completed 199 of 200 cycles (13 Nov). On 12-13 Nov together, 709 of 790 cycles completed (90%), and the worst long run completed 4 of 27.
+- Every run is in [`logs/november/`](logs/november/), with one row per run in [`summary.csv`](logs/november/summary.csv).
+- The logs count a cycle as completed when the program finished every step. A person did not check each block.
 
 ## Conveyor delivery test (24 Oct 2026)
 
@@ -104,7 +110,7 @@ These results measure block delivery to the pick point, not the success rate of 
 
 ## Problems solved
 
-- **Belt watchdog faults:** when the next block was fed while the arm was still working, the 500 ms controller watchdog stopped the belt 26 times in 168 cycles (logs [21:08](logs/real_cycles_20261023_210804.csv) and [21:33](logs/real_cycles_20261023_213339.csv)). After a change to 1,500 ms, the next 202 cycles had no watchdog fault (logs [22:02](logs/real_cycles_20261023_220234.csv), [22:08](logs/real_cycles_20261023_220832.csv), [22:22](logs/real_cycles_20261023_222213.csv) and [22:26](logs/real_cycles_20261023_222658.csv)). One of these cycles had a belt stall fault, which is a different problem. Other settings also changed between the runs.
+- **Belt watchdog faults:** when the next block was fed while the arm was still working, the 500 ms controller watchdog stopped the belt 26 times in 168 cycles (logs [21:08](logs/real_cycles_20261023_210804.csv) and [21:33](logs/real_cycles_20261023_213339.csv)). After a change to 1,500 ms, the next 202 cycles had no watchdog fault (logs [22:02](logs/real_cycles_20261023_220234.csv), [22:08](logs/real_cycles_20261023_220832.csv), [22:22](logs/real_cycles_20261023_222213.csv) and [22:26](logs/real_cycles_20261023_222658.csv)). One of these cycles had a belt stall fault, which is a different problem. Other settings also changed between the runs. The November logs have no watchdog fault in 1,142 cycles, but some of those runs still used 500 ms.
 - **Belt running in the wrong direction:** I swapped the two motor drive signals, then the encoder A/B signals so that the count matched the new direction.
 - **Magazine redesign that stopped working:** I changed the design too quickly, traced the cause and fixed it. I now list the effects of a change before I make it.
 
